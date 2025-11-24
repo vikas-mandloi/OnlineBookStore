@@ -1,6 +1,7 @@
 package com.nareshit.service;
 
 import java.io.IOException;
+import java.util.List;
 
 import org.springframework.web.multipart.MultipartFile;
 
@@ -15,5 +16,6 @@ public interface UserRegisterService{
 	public UserRequest getUserDetails(Long id);
 	public UserRegister checkUserDetails(UserLogin userLogin);
 	public String saveUserAndFile(UserRegisterDto userDto, MultipartFile[] files)throws IOException;
+	public List<UserRegister> getAllUsers();
 
 }

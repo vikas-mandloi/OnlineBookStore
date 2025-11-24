@@ -1,7 +1,10 @@
 package com.nareshit.controller;
 
 import java.net.HttpURLConnection;
+import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,6 +34,8 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 @RestController
 public class UserRegisterController{
 	
+	private static final Logger logger = LoggerFactory.getLogger(UserRegisterController.class);
+	
 	@Autowired
 	private UserRegisterService userRegisterService;
 	
@@ -42,11 +47,15 @@ public class UserRegisterController{
 			})
 	@PostMapping("/userregisters")
 	public ResponseEntity<ResponseMessage> createUserRegister(@RequestBody UserRegisterDto userRegisterDto){
+	  logger.info("user registration api started");
 	  try {
 		  
 		if(userRegisterDto.getEmail()==null || userRegisterDto.getEmail().isBlank()
 				|| userRegisterDto.getPassword()==null || userRegisterDto.getPassword().isBlank()) {
 			
+			logger.debug("Recieved UserRegister data: " + userRegisterDto);
+			logger.warn("missing email and password registration details");
+			logger.error("User Registration email or password mission: Bad Request data");
 			return ResponseEntity
 					.status(HttpStatus.BAD_REQUEST)
 					.body(new ResponseMessage(HttpURLConnection.HTTP_BAD_REQUEST, Constants.FAILED, "email or password is empty"));
@@ -154,6 +163,25 @@ public class UserRegisterController{
 			return ResponseEntity
 					.status(HttpStatus.INTERNAL_SERVER_ERROR)
 					.body(new ResponseMessage(HttpURLConnection.HTTP_INTERNAL_ERROR, Constants.FAILED, "internal server error"));
+		}
+	}
+	
+	@Operation(method="allUsers", description="e commerece online books store  register the users")
+	@ApiResponses({
+			@ApiResponse(responseCode="200", description="all users retrived successfully"),
+			@ApiResponse(responseCode="500", description="internal server error")
+	})
+	@GetMapping("/allusers")
+	public ResponseEntity<ResponseMessage> allUsers(){
+		try {
+			List<UserRegister> list = userRegisterService.getAllUsers();
+			
+			return ResponseEntity
+					.status(HttpStatus.ACCEPTED)
+					.body(new ResponseMessage(HttpURLConnection.HTTP_ACCEPTED, Constants.SUCCESS, "user found successfully", list));
+		}catch(Exception e) {
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					   .body(new ResponseMessage(HttpURLConnection.HTTP_INTERNAL_ERROR, Constants.FAILED,"internal server error"));
 		}
 	}
 	

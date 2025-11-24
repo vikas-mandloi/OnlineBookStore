@@ -2,6 +2,9 @@ package com.nareshit;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cache.annotation.EnableCaching;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.core.env.Environment;
 
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.info.Contact;
@@ -15,10 +18,11 @@ import io.swagger.v3.oas.annotations.info.Info;
 				contact = @Contact(name="Naresh I Technology",
 				                   email="vikas@gmail.com")))
 @SpringBootApplication
+@EnableCaching
 public class EcOnlineBookStoreApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(EcOnlineBookStoreApplication.class, args);
-	}
+		SpringApplication.run(EcOnlineBookStoreApplication.class, args);	    
+    }
 
 }

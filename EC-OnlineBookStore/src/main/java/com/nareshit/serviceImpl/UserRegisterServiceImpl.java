@@ -2,9 +2,12 @@ package com.nareshit.serviceImpl;
 
 import java.io.IOException;
 import java.util.Base64;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -17,6 +20,7 @@ import com.nareshit.repository.FileRepo;
 import com.nareshit.repository.UserRegisterRepo;
 import com.nareshit.service.UserRegisterService;
 
+
 @Service
 public class UserRegisterServiceImpl implements UserRegisterService{
 	
@@ -27,6 +31,7 @@ public class UserRegisterServiceImpl implements UserRegisterService{
 	private FileRepo fileRepo;
 	
 	@Override
+	@CacheEvict(value="allUsers", allEntries=true)
 	public UserRegister insertUserRegister(UserRegisterDto userRegisterDto) {
 		UserRegister user = new UserRegister();
 		try {
@@ -94,5 +99,13 @@ public class UserRegisterServiceImpl implements UserRegisterService{
 		}
 		
 		return "success";
+	}
+	
+	@Override
+	@Cacheable("allUsers")
+	public List<UserRegister> getAllUsers(){
+		List<UserRegister> list = userRegisterRepo.findAll();
+		System.err.println("hited on DB");
+		return list;
 	}
 }
